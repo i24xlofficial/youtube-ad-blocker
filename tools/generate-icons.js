@@ -1,7 +1,7 @@
 // Regenerates icons/icon{16,32,48,128}.png with zero dependencies.
-// Design (strict black & white): black gradient squircle tile + white
-// YouTube-style play badge (rounded rectangle with the play triangle cut out
-// so the black tile shows through). Rendered analytically with supersampling
+// Design (white & red): red gradient tile with only slightly rounded corners +
+// white YouTube-style play badge (rounded rectangle with the play triangle cut
+// out so the red tile shows through). Rendered analytically with supersampling
 // for smooth edges at every icon size.
 // Usage: node tools/generate-icons.js
 'use strict';
@@ -88,21 +88,21 @@ function over(dst, src) {
 
 // ---------- shapes (normalized coords: centre 0,0; tile spans -0.46..0.46) ----------
 const TILE_HALF = 0.46;
-const TILE_RADIUS = 0.205;
+const TILE_RADIUS = 0.075; // much less rounded than a squircle
 
 function tileColor(x, y) {
   if (sdRoundRect(x, y, TILE_HALF, TILE_RADIUS) > 0) return null;
 
-  // Diagonal charcoal -> black gradient (grayscale only).
+  // Diagonal bright red -> deep red gradient (brand red #e11d2e family).
   const t = clamp((x + y + TILE_HALF * 2) / (TILE_HALF * 4), 0, 1);
-  let c = mix3([48, 48, 48], [0, 0, 0], smooth(t * 0.9 + 0.05));
+  let c = mix3([255, 70, 86], [186, 14, 36], smooth(t * 0.9 + 0.05));
 
   // Soft glossy highlight in the top-left.
-  const sheen = Math.exp(-(((x + 0.17) ** 2) / 0.055 + ((y + 0.27) ** 2) / 0.028)) * 0.14;
+  const sheen = Math.exp(-(((x + 0.17) ** 2) / 0.055 + ((y + 0.27) ** 2) / 0.028)) * 0.2;
   c = c.map((v) => v + (255 - v) * sheen);
 
   // Gentle darkening toward the bottom edge for depth.
-  const vig = Math.exp(-(((x - 0.05) ** 2) / 0.18 + ((y - 0.45) ** 2) / 0.05)) * 0.25;
+  const vig = Math.exp(-(((x - 0.05) ** 2) / 0.18 + ((y - 0.45) ** 2) / 0.05)) * 0.22;
   c = c.map((v) => v * (1 - vig));
 
   return [c[0], c[1], c[2], 1];
@@ -132,21 +132,21 @@ function colorAt(x, y) {
   const cy = 0.005;
   const hw = 0.288;
   const hh = 0.205;
-  const radius = 0.108;
+  const radius = 0.055; // less rounded play badge
 
   // Layered drop shadow under the white badge for depth.
   for (let k = 3; k >= 1; k--) {
     if (inRoundedRect(x, y, cx, cy + 0.012 * k, hw + 0.004 * k, hh + 0.004 * k, radius + 0.002 * k)) {
-      c = over(c, [0, 0, 0, 0.2]);
+      c = over(c, [90, 8, 18, 0.24]);
     }
   }
 
   if (inRoundedRect(x, y, cx, cy, hw, hh, radius)) {
-    // White YouTube-style badge with the play triangle cut out, so the black
+    // White YouTube-style badge with the play triangle cut out, so the red
     // tile gradient shows through the triangle.
     if (!inTri(x, y, cx + 0.03, cy, 0.19, 0.215)) {
       const t = clamp((y - (cy - hh)) / (2 * hh), 0, 1);
-      const fill = mix3([255, 255, 255], [226, 226, 226], t);
+      const fill = mix3([255, 255, 255], [236, 236, 236], t);
       c = over(c, [fill[0], fill[1], fill[2], 1]);
     }
   }
