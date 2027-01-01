@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YouTube Ad Blocker</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="card">
+      <header class="header">
+        <img src="../icons/icon48.png" alt="" width="36" height="36" />
+        <div>
+          <h1>YouTube Ad Blocker</h1>
+          <p class="tagline">Clean, uninterrupted viewing</p>
+        </div>
+      </header>
+
+      <section class="toggle-row">
+        <div>
+          <div id="status" class="status">Protection on</div>
+          <div id="sub" class="sub">Ads are blocked on YouTube.</div>
+        </div>
+        <label class="switch" aria-label="Enable ad blocking">
+          <input id="toggle" type="checkbox" checked />
+          <span class="slider"></span>
+        </label>
+      </section>
+
+      <section class="stats" aria-label="Blocking statistics">
+        <div class="stat">
+          <div id="stat-today" class="stat-value">0</div>
+          <div class="stat-label">Blocked today</div>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat">
+          <div id="stat-total" class="stat-value">0</div>
+          <div class="stat-label">All time</div>
+        </div>
+      </section>
+
+      <button id="pause" class="pause-btn" type="button">Pause for 1 hour</button>
+
+      <section class="settings" aria-label="Options">
+        <div class="setting-row">
+          <div class="setting-text">
+            <div class="setting-title">Auto-skip leftover ads</div>
+            <div class="setting-sub">Mute and fast-forward ads that slip through</div>
+          </div>
+          <label class="switch small" aria-label="Auto-skip leftover ads">
+            <input id="auto-skip" type="checkbox" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <div class="setting-text">
+            <div class="setting-title">Hide Shorts</div>
+            <div class="setting-sub">Remove Shorts shelves and nav entries</div>
+          </div>
+          <label class="switch small" aria-label="Hide Shorts">
+            <input id="hide-shorts" type="checkbox" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="footer-row">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="hint">Shortcut: Ctrl+Shift+Y toggles blocking</span>
+        </div>
+        <div class="credit">Made By i24xl</div>
+      </footer>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
