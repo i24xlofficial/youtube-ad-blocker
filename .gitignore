@@ -1,0 +1,16 @@
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.vscode/
+.idea/
+
+# Local packaging / build artifacts
+*.zip
+*.crx
+*.pem
+dist/
+
+# Chrome-generated indexed rulesets for unpacked extensions
+_metadata/
