@@ -301,12 +301,3 @@ body.off .dot {
 body.off .status {
   color: var(--muted);
 }
-
-.credit {
-  margin-top: 9px;
-  text-align: center;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--fg);
-  letter-spacing: 0.02em;
-}
