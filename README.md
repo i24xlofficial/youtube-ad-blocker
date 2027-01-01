@@ -1,7 +1,5 @@
 # YouTube Ad Blocker
 
-**Made By i24xl**
-
 Black & white UI and logo (strict grayscale, no other colors).
 
 A self-contained Manifest V3 Chrome extension that blocks ads on YouTube using
