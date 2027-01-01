@@ -60,10 +60,10 @@ async function updateBadge() {
       const stats = await loadStats();
       text = badgeTextFor(stats.today);
     }
-    // Strict black & white badge: white pill, black digits.
-    await chrome.action.setBadgeBackgroundColor({ color: '#ffffff' });
+    // Brand red badge: red pill, white digits.
+    await chrome.action.setBadgeBackgroundColor({ color: '#e11d2e' });
     if (chrome.action.setBadgeTextColor) {
-      await chrome.action.setBadgeTextColor({ color: '#000000' });
+      await chrome.action.setBadgeTextColor({ color: '#ffffff' });
     }
     await chrome.action.setBadgeText({ text });
   } catch {
