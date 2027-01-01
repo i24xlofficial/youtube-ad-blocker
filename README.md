@@ -6,12 +6,6 @@ A self-contained Manifest V3 Chrome extension that blocks ads on YouTube using
 four layers that back each other up. No build step, no dependencies, no remote
 code, no analytics.
 
-## Preview
-
-| Light | Dark |
-| --- | --- |
-| ![Popup — light theme](docs/popup-light.png) | ![Popup — dark theme](docs/popup-dark.png) |
-
 ## Install (unpacked)
 
 1. Open `chrome://extensions` in Chrome.
@@ -48,7 +42,6 @@ code, no analytics.
   navigation entries.
 - **Keyboard shortcut** — `Ctrl+Shift+Y` (`Command+Shift+Y` on macOS) toggles
   blocking on/off. Pressing it while paused resumes immediately.
-- **Popup credit** — "Made By i24xl".
 - **Logo** — black gradient squircle tile with a white YouTube-style play badge
   whose triangle is cut out to show the black tile (generated at 16/32/48/128 px).
 - **Black & white theme** — popup, switches, buttons, badge and logo use only
@@ -57,7 +50,7 @@ code, no analytics.
 ## Popup
 
 Click the toolbar icon to see status, the blocked counters, the pause/resume
-button, the two option switches and the credit line. After toggling the master
+button and the two option switches. After toggling the master
 switch, reload open YouTube tabs so the MAIN-world page hook runs again; the
 other changes (pause, on/off CSS flags, options) apply live through
 `chrome.storage.onChanged`.
@@ -83,10 +76,9 @@ youtube-ad-blocker/
 │  ├─ main-hook.js        MAIN-world page hook (player response stripping + stats events)
 │  ├─ content.js          isolated-world auto-skip / mute / overlay close / flags
 │  ├─ content.css         scoped ad-slot hiding + optional Shorts hiding
-│  ├─ popup.html/.css/.js toolbar popup: toggle, stats, pause, options, credit
+│  ├─ popup.html/.css/.js toolbar popup: toggle, stats, pause, options
 ├─ icons/                 generated PNG icons (16/32/48/128)
 ├─ tools/generate-icons.js dependency-free icon generator
-├─ docs/                  popup screenshots used in this README
 ├─ .gitignore             OS junk and local packaging artifacts
 └─ README.md
 ```
