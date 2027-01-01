@@ -1,7 +1,5 @@
 # YouTube Ad Blocker
 
-Black & white UI and logo (strict grayscale, no other colors).
-
 A self-contained Manifest V3 Chrome extension that blocks ads on YouTube using
 four layers that back each other up. No build step, no dependencies, no remote
 code, no analytics.
