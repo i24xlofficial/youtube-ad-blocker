@@ -6,18 +6,18 @@
 <p align="center"><strong>🎬 Clean, uninterrupted viewing on YouTube</strong></p>
 
 <p align="center">
-  <img alt="Chrome Extension" src="https://img.shields.io/badge/Chrome-Extension-FFFFFF?style=flat-square&labelColor=111111" />
-  <img alt="Manifest V3" src="https://img.shields.io/badge/Manifest-V3-FFFFFF?style=flat-square&labelColor=111111" />
-  <img alt="Four blocking layers" src="https://img.shields.io/badge/4-Layers-FFFFFF?style=flat-square&labelColor=111111" />
-  <img alt="No tracking" src="https://img.shields.io/badge/No_Tracking-FFFFFF?style=flat-square&labelColor=111111" />
-  <img alt="MIT License" src="https://img.shields.io/badge/License-MIT-FFFFFF?style=flat-square&labelColor=111111" />
-  <img alt="Version 1.2.0" src="https://img.shields.io/badge/Version-1.2.0-FFFFFF?style=flat-square&labelColor=111111" />
+  <img alt="Chrome Extension" src="https://img.shields.io/badge/Chrome-Extension-E11D2E?style=flat-square&labelColor=111111" />
+  <img alt="Manifest V3" src="https://img.shields.io/badge/Manifest-V3-E11D2E?style=flat-square&labelColor=111111" />
+  <img alt="Four blocking layers" src="https://img.shields.io/badge/4-Layers-E11D2E?style=flat-square&labelColor=111111" />
+  <img alt="No tracking" src="https://img.shields.io/badge/No_Tracking-E11D2E?style=flat-square&labelColor=111111" />
+  <img alt="MIT License" src="https://img.shields.io/badge/License-MIT-E11D2E?style=flat-square&labelColor=111111" />
+  <img alt="Version 1.3.0" src="https://img.shields.io/badge/Version-1.3.0-E11D2E?style=flat-square&labelColor=111111" />
 </p>
 
 <p align="center">
   <strong>Watch YouTube without the ads.</strong><br />
   Four layers that back each other up — network blocking, player response stripping, in-player auto-skip and ad-slot hiding.<br />
-  Black &amp; white. No build step. Zero accounts. Zero servers. Zero analytics.
+  White &amp; red. Sharp corners. No build step. Zero accounts. Zero servers. Zero analytics.
 </p>
 
 ---
@@ -45,17 +45,18 @@ No build step. No dependencies. Just load the folder.
 
 > Requires Chrome **111** or newer.
 
-## 🎛️ Features (v1.2)
+## 🎛️ Features (v1.3)
 
+- 🎨 **White & red redesign** — white background, red icon and red accents, with sharper, less rounded corners across the popup, badge and logo.
 - 🎚️ **On/off toggle** — in the popup, applied live (DNR ruleset + page flags).
-- 🔢 **Toolbar badge** — shows today's blocked count on the extension icon while protection is active (hidden when off/paused or when the count is 0; compact `1.2k` style above 1000). White pill, black digits.
+- 🔢 **Toolbar badge** — shows today's blocked count on the extension icon while protection is active (hidden when off/paused or when the count is 0; compact `1.2k` style above 1000). Red pill, white digits.
 - 📊 **Blocked counter** — shows ads blocked *today* and *all time*. It counts ads stripped from player responses (largest ad array per response) plus ads caught by the in-player skip fallback. It is an activity indicator, not an exact network-request count.
 - ⏸️ **Pause for 1 hour** — temporarily disables blocking, then auto-resumes via a `chrome.alarms` alarm. The popup shows the remaining time and offers **Resume now**. Pausing is refused while the master switch is off.
 - ⏭️ **Auto-skip leftover ads** — turn the in-player skip/mute/overlay fallback on or off without disabling network/player blocking.
 - 🙈 **Hide Shorts** — hides Shorts shelves, Shorts grid items and Shorts navigation entries.
 - ⌨️ **Keyboard shortcut** — `Ctrl+Shift+Y` (`Command+Shift+Y` on macOS) toggles blocking on/off. Pressing it while paused resumes immediately.
-- ⬛ **Logo** — black gradient squircle tile with a white YouTube-style play badge whose triangle is cut out to show the black tile (generated at 16/32/48/128 px).
-- 🖤🤍 **Black & white theme** — popup, switches, buttons, badge and logo use only black, white and gray in both light and dark system themes.
+- 🔴 **Logo** — red gradient tile with only slightly rounded corners and a white YouTube-style play badge whose triangle is cut out to show the red tile (generated at 16/32/48/128 px).
+- ⚪🔴 **White & red theme** — popup, switches, buttons, badge and logo use a white background with red accents and 1–2px corners. The popup stays white in both light and dark system themes.
 
 ## 🧱 The four blocking layers
 
@@ -112,7 +113,7 @@ youtube-ad-blocker/
 │   ├── content.js           isolated-world auto-skip / mute / overlay close / flags
 │   ├── content.css          scoped ad-slot hiding + optional Shorts hiding
 │   ├── popup.html           popup markup: toggle, stats, pause, options
-│   ├── popup.css            black & white theme for light and dark mode
+│   ├── popup.css            white & red theme, always-white background, 2px corners
 │   └── popup.js             popup logic: state, pause timer, switches
 ├── icons/
 │   ├── icon16.png
@@ -128,10 +129,10 @@ youtube-ad-blocker/
 
 ## 🎨 Design
 
-- ⬛ **Palette:** strict grayscale — light mode white `#ffffff`, ink `#0a0a0a`, card `#f6f6f6`, border `#e0e0e0`, accent `#111111`; dark mode `#0c0c0c`, `#f5f5f5`, `#1a1a1a`, `#2e2e2e`. No other colors anywhere.
-- 📐 **Sharp, not soft:** corners are 4–5px with 1px borders — compact, flat and readable in both system themes.
+- ⚪🔴 **Palette:** white `#ffffff` background, ink `#111111`, muted `#6b6b6b`, card `#fafafa`, border `#e4e4e4`, brand red `#e11d2e` (hover `#c41425`, soft `#fdecee`, track `#d4d4d4`). Always white — the popup keeps its white background in both light and dark system themes.
+- 📐 **Sharp, not soft:** corners are 1–2px with 1px borders — deliberately less rounded than a typical soft-card popup.
 - 📦 **Popup size:** 330px wide; header, toggle, counters, pause button, option switches and footer hint.
-- ⬛ **Icon:** a black gradient squircle tile with a white play badge whose triangle is cut out so the black tile shows through.
+- 🔴 **Icon:** a red gradient tile with slightly rounded corners and a white play badge whose triangle is cut out so the red tile shows through.
 
 ## 🛠️ Regenerate icons
 
